@@ -1,0 +1,216 @@
+/**
+ * Manifest PDF Styles
+ * Edit this file to customize how your manifests look
+ * Changes here will be reflected in both preview and downloaded PDFs
+ */
+
+:root {
+  /* Colors - Easy to customize */
+  --primary-color: #323232;
+  --secondary-color: #666;
+  --border-color: #d0d0d0;
+  --bg-color: #fafafa;
+  --box-bg: #ffffff;
+  --text-dark: #1e1e1e;
+  --text-light: #999;
+
+  /* Spacing */
+  --margin: 22mm;
+  --section-gap: 12px;
+
+  /* Fonts */
+  --font-family: 'Helvetica', 'Arial', sans-serif;
+  --title-size: 36px;
+  --subtitle-size: 26px;
+  --message-size: 18px;
+  --body-size: 10px;
+}
+
+/* Page container - A4 size */
+.manifest-page {
+  width: 210mm;
+  height: 297mm;
+  padding: var(--margin);
+  background-color: var(--bg-color);
+  font-family: var(--font-family);
+  position: relative;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Add border background image if available */
+.manifest-page {
+  background-image: url('/manifest-border.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Header section */
+.manifest-header {
+  text-align: center;
+  margin-bottom: 24px;
+  margin-top: 100px;
+}
+
+.manifest-title {
+  font-size: var(--title-size);
+  font-weight: bold;
+  color: var(--primary-color);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.manifest-buyername {
+  font-size: var(--subtitle-size);
+  font-weight: normal;
+  color: var(--text-dark);
+  margin: 0 0 8px 0;
+}
+
+.manifest-message {
+  font-size: var(--message-size);
+  color: var(--secondary-color);
+  margin: 0;
+}
+
+/* Divider lines */
+.manifest-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 16px 0 20px 0;
+}
+
+/* Order details box */
+.manifest-details-box {
+  background-color: var(--box-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.manifest-details-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: var(--body-size);
+  color: #505050;
+}
+
+.manifest-details-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Signature section */
+.manifest-signature {
+  text-align: center;
+  margin-bottom: 20px;
+  font-style: italic;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Barcodes section */
+.manifest-barcodes-header {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+  margin: 0 0 12px 0;
+}
+
+.manifest-barcodes-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  flex: 1;
+}
+
+.manifest-barcode-item {
+  background-color: var(--box-bg);
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.manifest-barcode-image {
+  background-color: #f5f5f5;
+  padding: 8px;
+  border-radius: 2px;
+  min-width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 50px;
+}
+
+.manifest-barcode-image img {
+  max-width: 100%;
+  height: auto;
+  max-height: 40px;
+}
+
+.manifest-barcode-text {
+  font-size: 12px;
+  color: #333;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Footer */
+.manifest-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 8px;
+  color: var(--text-light);
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+}
+
+/* Print-specific styles */
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .manifest-page {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    page-break-after: always;
+  }
+}
+
+/* ============================================
+   CUSTOMIZATION EXAMPLES
+   Uncomment and modify these to change appearance
+   ============================================ */
+
+/* Change title color to blue */
+/* .manifest-title { color: #0066cc; } */
+
+/* Make title larger */
+/* .manifest-title { font-size: 48px; } */
+
+/* Change primary color theme */
+/* :root { --primary-color: #cc0000; } */
+
+/* Add more spacing between items */
+/* :root { --section-gap: 20px; } */
+
+/* Change background to white */
+/* .manifest-page { background-color: #ffffff; } */
+
+/* Darker borders */
+/* :root { --border-color: #333333; } */
+
+/* Red accent for details box */
+/* .manifest-details-box { border-color: #cc0000; } */

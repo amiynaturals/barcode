@@ -1,0 +1,32 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# ============================================================================
+# SCHEDULED FUNCTIONS (Cron Jobs)
+# ============================================================================
+# Note: All times are in IST (Indian Standard Time, UTC+5:30)
+# Cron syntax: minute hour day month day-of-week (in UTC)
+
+# Daily Inventory Report
+# Runs every day at 9:00 AM IST (3:30 AM UTC)
+# Sends daily inventory summary email to admins
+[[scheduled]]
+  cron = "30 3 * * *"
+  function = "daily-report"
+
+# Tracking Refresh
+# Runs every day at 3:30 AM IST (10:00 PM previous day UTC)
+# Refreshes shipment tracking status from Bigship for all active shipments
+[[scheduled]]
+  cron = "0 22 * * *"
+  function = "refresh-tracking"

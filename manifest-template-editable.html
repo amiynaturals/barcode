@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amiy Naturals - Manifest Template</title>
+    <style>
+        /* ================================================
+           MANIFEST TEMPLATE - CSS FOR CUSTOMIZATION
+           Edit the CSS variables and styles below to customize the look and feel
+           ================================================ */
+
+        :root {
+            /* Colors - Easy to customize */
+            --primary-color: #323232;
+            --secondary-color: #666;
+            --border-color: #d0d0d0;
+            --bg-color: #fafafa;
+            --box-bg: #ffffff;
+            --text-dark: #1e1e1e;
+            --text-light: #999;
+            
+            /* Spacing */
+            --margin: 20mm;
+            --section-gap: 12px;
+            
+            /* Fonts */
+            --font-family: 'Helvetica', 'Arial', sans-serif;
+            --title-size: 36px;
+            --subtitle-size: 26px;
+            --message-size: 18px;
+            --body-size: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #e8e8e8;
+            font-family: var(--font-family);
+        }
+
+        /* Page container - A4 size */
+        .manifest-page {
+            width: 210mm;
+            height: 297mm;
+            padding: var(--margin);
+            background-color: var(--bg-color);
+            font-family: var(--font-family);
+            position: relative;
+            margin: 0 auto 20px;
+            box-sizing: border-box;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Add border background image if available */
+        .manifest-page {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297"><rect fill="%23fafafa" width="210" height="297"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Header section */
+        .manifest-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .manifest-title {
+            font-size: var(--title-size);
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .manifest-buyername {
+            font-size: var(--subtitle-size);
+            font-weight: normal;
+            color: var(--text-dark);
+            margin: 0 0 8px 0;
+        }
+
+        .manifest-message {
+            font-size: var(--message-size);
+            color: var(--secondary-color);
+            margin: 0;
+        }
+
+        /* Divider lines */
+        .manifest-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 16px 0 20px 0;
+        }
+
+        /* Order details box */
+        .manifest-details-box {
+            background-color: var(--box-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .manifest-details-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: var(--body-size);
+            color: #505050;
+        }
+
+        .manifest-details-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .manifest-details-row-label {
+            font-weight: 500;
+        }
+
+        /* Signature section */
+        .manifest-signature {
+            text-align: center;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Barcodes section */
+        .manifest-barcodes-header {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0 0 12px 0;
+        }
+
+        .manifest-barcodes-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--section-gap);
+            flex: 1;
+        }
+
+        .manifest-barcode-item {
+            background-color: var(--box-bg);
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .manifest-barcode-image {
+            background-color: #f5f5f5;
+            padding: 8px;
+            border-radius: 2px;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            min-height: 50px;
+        }
+
+        .manifest-barcode-image svg {
+            max-width: 100%;
+            height: auto;
+            max-height: 40px;
+        }
+
+        .manifest-barcode-text {
+            font-size: 12px;
+            color: #333;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .manifest-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 8px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .manifest-page {
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                page-break-after: always;
+                box-shadow: none;
+            }
+        }
+
+        /* Print button styling */
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">📄 Print / Save as PDF</button>
+
+    <!-- MANIFEST PAGE - A4 SIZE -->
+    <div class="manifest-page">
+        <!-- Header Section -->
+        <div class="manifest-header">
+            <h1 class="manifest-title">Thank You</h1>
+            <h2 class="manifest-buyername">Rajesh Kumar</h2>
+            <p class="manifest-message">for your purchase</p>
+        </div>
+
+        <!-- Decorative Line -->
+        <div class="manifest-divider"></div>
+
+        <!-- Order Details Box -->
+        <div class="manifest-details-box">
+            <div class="manifest-details-row">
+                <div class="manifest-details-row-label">Order #4023</div>
+                <div>Order Value: ₹2,499.99</div>
+            </div>
+            <div class="manifest-details-row">
+                <div>AWB: BIG12345678</div>
+            </div>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="manifest-signature">
+            with love from amiy naturals
+        </div>
+
+        <!-- Decorative Line -->
+        <div class="manifest-divider"></div>
+
+        <!-- Barcodes Section -->
+        <div>
+            <h3 class="manifest-barcodes-header">Product Barcodes</h3>
+            
+            <div class="manifest-barcodes-container">
+                <!-- Barcode Item 1 -->
+                <div class="manifest-barcode-item">
+                    <div class="manifest-barcode-image">
+                        <!-- Demo barcode 1 - SVG representation -->
+                        <svg width="100" height="40" viewBox="0 0 100 40">
+                            <defs>
+                                <pattern id="barcode1" x="0" y="0" width="3" height="40" patternUnits="userSpaceOnUse">
+                                    <line x1="1" y1="0" x2="1" y2="40" stroke="black" stroke-width="2"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100" height="40" fill="white"/>
+                            <rect width="100" height="40" fill="url(%23barcode1)"/>
+                            <text x="50" y="35" text-anchor="middle" font-size="8">s-as-reg-0001</text>
+                        </svg>
+                    </div>
+                    <p class="manifest-barcode-text">s-as-reg-0001</p>
+                </div>
+
+                <!-- Barcode Item 2 -->
+                <div class="manifest-barcode-item">
+                    <div class="manifest-barcode-image">
+                        <!-- Demo barcode 2 - SVG representation -->
+                        <svg width="100" height="40" viewBox="0 0 100 40">
+                            <defs>
+                                <pattern id="barcode2" x="0" y="0" width="4" height="40" patternUnits="userSpaceOnUse">
+                                    <line x1="1" y1="0" x2="1" y2="40" stroke="black" stroke-width="2"/>
+                                    <line x1="3" y1="0" x2="3" y2="40" stroke="black" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100" height="40" fill="white"/>
+                            <rect width="100" height="40" fill="url(%23barcode2)"/>
+                            <text x="50" y="35" text-anchor="middle" font-size="8">s-as-mini-0002</text>
+                        </svg>
+                    </div>
+                    <p class="manifest-barcode-text">s-as-mini-0002</p>
+                </div>
+
+                <!-- Barcode Item 3 -->
+                <div class="manifest-barcode-item">
+                    <div class="manifest-barcode-image">
+                        <!-- Demo barcode 3 - SVG representation -->
+                        <svg width="100" height="40" viewBox="0 0 100 40">
+                            <defs>
+                                <pattern id="barcode3" x="0" y="0" width="3" height="40" patternUnits="userSpaceOnUse">
+                                    <line x1="0" y1="0" x2="0" y2="40" stroke="black" stroke-width="1"/>
+                                    <line x1="1.5" y1="0" x2="1.5" y2="40" stroke="black" stroke-width="2"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100" height="40" fill="white"/>
+                            <rect width="100" height="40" fill="url(%23barcode3)"/>
+                            <text x="50" y="35" text-anchor="middle" font-size="8">s-as-reg-0003</text>
+                        </svg>
+                    </div>
+                    <p class="manifest-barcode-text">s-as-reg-0003</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="manifest-footer">
+            forandbyindusind@gmail.com
+        </div>
+    </div>
+
+    <!-- CUSTOMIZATION GUIDE -->
+    <div style="max-width: 800px; margin: 40px auto; padding: 20px; background: white; border-radius: 8px; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6;">
+        <h2 style="color: #323232; margin-bottom: 15px;">📝 How to Customize This Template</h2>
+        
+        <h3 style="color: #666; margin-top: 20px; margin-bottom: 10px;">1. Change Colors</h3>
+        <p>Find the <code style="background: #f5f5f5; padding: 2px 6px; border-radius: 3px;">:root { }</code> section in the CSS and modify these values:</p>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            <li><code>--primary-color: #323232;</code> - Main title and text color</li>
+            <li><code>--bg-color: #fafafa;</code> - Page background color</li>
+            <li><code>--border-color: #d0d0d0;</code> - Border and line colors</li>
+            <li><code>--text-dark: #1e1e1e;</code> - Dark text color</li>
+        </ul>
+
+        <h3 style="color: #666; margin-top: 20px; margin-bottom: 10px;">2. Change Font Sizes</h3>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            <li><code>--title-size: 36px;</code> - "Thank You" heading</li>
+            <li><code>--subtitle-size: 26px;</code> - Customer name</li>
+            <li><code>--message-size: 18px;</code> - "for your purchase"</li>
+            <li><code>--body-size: 10px;</code> - Order details text</li>
+        </ul>
+
+        <h3 style="color: #666; margin-top: 20px; margin-bottom: 10px;">3. Change Font Family</h3>
+        <p>Find this line: <code style="background: #f5f5f5; padding: 2px 6px; border-radius: 3px;">--font-family: 'Helvetica', 'Arial', sans-serif;</code></p>
+        <p>Try these options:</p>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>'Georgia', 'Times New Roman', serif - Elegant serif font</li>
+            <li>'Verdana', sans-serif - Clean sans-serif</li>
+            <li>'Courier New', monospace - Technical look</li>
+        </ul>
+
+        <h3 style="color: #666; margin-top: 20px; margin-bottom: 10px;">4. Change Spacing</h3>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            <li><code>--margin: 20mm;</code> - Page margin</li>
+            <li><code>--section-gap: 12px;</code> - Gap between barcode items</li>
+        </ul>
+
+        <h3 style="color: #666; margin-top: 20px; margin-bottom: 10px;">5. Edit Content</h3>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            <li>Change "Rajesh Kumar" to the customer name</li>
+            <li>Update Order #4023 with the actual order number</li>
+            <li>Change ₹2,499.99 to the order value</li>
+            <li>Update AWB number</li>
+            <li>Add/remove barcode items as needed</li>
+            <li>Change email footer</li>
+        </ul>
+
+        <h3 style="color: #666; margin-top: 20px; margin-bottom: 10px;">6. Add Your Border Image</h3>
+        <p>To add a decorative border, replace this line in the CSS:</p>
+        <p><code style="background: #f5f5f5; padding: 6px; border-radius: 3px; display: block; margin-top: 10px;">background-image: url('data:image/svg+xml,..') ;</code></p>
+        <p style="margin-top: 10px;">With:</p>
+        <p><code style="background: #f5f5f5; padding: 6px; border-radius: 3px; display: block; margin-top: 10px;">background-image: url('your-border-image-url');</code></p>
+
+        <h3 style="color: #666; margin-top: 20px; margin-bottom: 10px;">7. Save and Upload</h3>
+        <p>Once you're done editing:</p>
+        <ol style="margin-left: 20px; margin-top: 10px;">
+            <li>Save this HTML file</li>
+            <li>Upload it back</li>
+            <li>I'll update the main application to match your design</li>
+        </ol>
+
+        <h3 style="color: #666; margin-top: 20px; margin-bottom: 10px;">8. Preview</h3>
+        <p>Click the <strong>"📄 Print / Save as PDF"</strong> button at the top-right to see how your changes look when printed/saved as PDF.</p>
+    </div>
+</body>
+</html>
