@@ -56,7 +56,7 @@ export default function BarcodeScanner({ onScan, onError, onClose }) {
       }
 
       // Initialize Quagga with optimized settings
-      await new Promise<void>((resolve, reject) => {
+      await new Promise((resolve, reject) => {
         try {
           Quagga.init(
             {
@@ -160,7 +160,8 @@ export default function BarcodeScanner({ onScan, onError, onClose }) {
 
   const playBeep = () => {
     try {
-      const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const audioContext = new AudioCtx();
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
 

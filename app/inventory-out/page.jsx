@@ -70,7 +70,7 @@ export default function InventoryOutPage() {
       console.log('[INVENTORY-OUT] Response status:', response.status, response.statusText);
 
       if (response.ok) {
-        const order = await response.json() as ShopifyOrder | null;
+        const order = await response.json();
 
         if (!order || !order.name) {
           console.error('[INVENTORY-OUT] Invalid order data received');
@@ -179,8 +179,8 @@ export default function InventoryOutPage() {
         }
       }
 
-      const allBarcodes: string[] = [];
-      const productBarcodeMap: Record<string, string[]> = {};
+      const allBarcodes = [];
+      const productBarcodeMap = {};
 
       for (const [productId, quantity] of Object.entries(quantities)) {
         if (quantity === 0) continue;
@@ -239,7 +239,7 @@ export default function InventoryOutPage() {
           bigship_master_awb: awbNumber, // Assuming AWB is from Bigship - update if needed
           is_final_status: false,
         });
-      } catch (error: any) {
+      } catch (error) {
         // If AWB is already attached, throw error to show user
         if (error.message && error.message.includes('already attached')) {
           throw error;
@@ -285,7 +285,7 @@ export default function InventoryOutPage() {
               console.log('[INVENTORY-OUT] ✗ Could not fetch courier from Bigship:', bigshipResponse.status, errorData);
               console.log('[INVENTORY-OUT] Using default courier name: Other');
             }
-          } catch (error: any) {
+          } catch (error) {
             console.warn('[INVENTORY-OUT] ✗ Error fetching Bigship tracking (non-critical):', error.message);
             console.warn('[INVENTORY-OUT] Stack:', error.stack);
           }
@@ -346,7 +346,7 @@ export default function InventoryOutPage() {
       setOrderData(null);
       setQuantities({});
       await loadPendingManifests();
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error creating shipment:', error);
       setMessage({
         type: 'error',
@@ -398,7 +398,7 @@ export default function InventoryOutPage() {
     setShowAWBScanner(false);
   };
 
-  const handleOrderNumberScan = (barcode: string) => {
+  const handleOrderNumberScan = (barcode) => {
     handleOrderNumberChange(barcode);
     setShowOrderScanner(false);
   };
